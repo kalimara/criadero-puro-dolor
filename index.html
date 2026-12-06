@@ -486,6 +486,22 @@
         :root { color-scheme: dark; }
         html, body { background: #0e0b09; }
         header { background-color: #0e0b09; }
+
+        /* APARTADOS GALLOS / CABALLOS */
+        .menu button { flex: 1; padding: 12px 8px; font: 700 20px 'Montserrat', sans-serif; color: #fff; border-radius: 18px; border: 2px solid rgba(212,175,55,.35); cursor: pointer; opacity: .65; }
+        .menu button span { display: block; font-size: 38px; line-height: 1.25; }
+        .menu button.activo { opacity: 1; border: 3px solid #f6d77a; box-shadow: 0 0 18px rgba(246,215,122,.45); }
+        .menu .m-gallos { background: linear-gradient(160deg, #b52a2a, #5c0f0f); }
+        .menu .m-caballos { background: linear-gradient(160deg, #2472a8, #0d2c47); }
+        .seccion { display: none; }
+        .seccion.visible { display: block; }
+        .banner-seccion { margin-top: 14px; }
+        .banner-caja { box-shadow: 0 10px 24px rgba(0,0,0,.5); border: 2px solid #d4af37; }
+        .banner-caja::after { position: absolute; right: -8px; bottom: -22px; font-size: 100px; opacity: .16; }
+        .banner-gallos::after { content: "🐓"; }
+        .banner-caballos::after { content: "🐎"; }
+        .contador { display: inline-block; margin-top: 12px; padding: 7px 18px; font-size: 16px; font-weight: 700; color: #1a1308; background: #f6d77a; border-radius: 30px; }
+        .cambiar { display: block; width: calc(100% - 28px); max-width: 472px; margin: 6px auto; padding: 17px; font: 700 19px 'Montserrat', sans-serif; color: #f6d77a; background: transparent; border: 2px solid #d4af37; border-radius: 14px; cursor: pointer; }
     </style>
 </head>
 <body>
@@ -498,12 +514,12 @@
     </header>
 
     <nav class="menu">
-        <a class="m-gallos" href="#gallos">Gallos</a>
-        <a class="m-caballos" href="#caballos">Caballos</a>
+        <button type="button" class="m-gallos activo" onclick="verSeccion('gallos')"><span>🐓</span>Gallos</button>
+        <button type="button" class="m-caballos" onclick="verSeccion('caballos')"><span>🐎</span>Caballos</button>
     </nav>
 
     <!-- SECCIÓN GALLOS -->
-    <div id="gallos"></div>
+    <section class="seccion visible" id="gallos">
     <div class="banner-seccion">
         <div class="banner-caja banner-gallos">
             <div class="banner-icono">
@@ -514,6 +530,7 @@
             <h2>Gallos</h2>
             <div class="banner-linea"></div>
             <p>Ejemplares seleccionados de excelente línea y postura</p>
+            <div class="contador" id="total-gallos"></div>
         </div>
     </div>
 
@@ -521,10 +538,11 @@
         <div class="estado-carga">Cargando gallos...</div>
     </div>
 
-    <div class="separador">↓ Más abajo están los caballos ↓</div>
+    <button type="button" class="cambiar" onclick="verSeccion('caballos')">Ver los caballos →</button>
+    </section>
 
     <!-- SECCIÓN CABALLOS -->
-    <div id="caballos"></div>
+    <section class="seccion" id="caballos">
     <div class="banner-seccion">
         <div class="banner-caja banner-caballos">
             <div class="banner-icono">
@@ -536,12 +554,16 @@
             <h2>Caballos</h2>
             <div class="banner-linea"></div>
             <p>Ejemplares nobles, fuertes y listos para trabajo o paseo</p>
+            <div class="contador" id="total-caballos"></div>
         </div>
     </div>
 
     <div class="lista" id="lista-caballos">
         <div class="estado-carga">Cargando caballos...</div>
     </div>
+
+    <button type="button" class="cambiar" onclick="verSeccion('gallos')">← Ver los gallos</button>
+    </section>
 
     <footer>
         Criadero Puro Dolor • Venta de Animales
@@ -747,10 +769,28 @@
             `;
         }
 
+        function verSeccion(nombre) {
+            ["gallos", "caballos"].forEach(n => {
+                document.getElementById(n).classList.toggle("visible", n === nombre);
+                document.querySelector(".m-" + n).classList.toggle("activo", n === nombre);
+            });
+            const menu = document.querySelector(".menu");
+            const inicio = document.querySelector("header").offsetHeight;
+            if (window.scrollY > inicio) window.scrollTo({ top: inicio, behavior: "instant" });
+        }
+
+        function textoDisponibles(lista) {
+            const n = lista.filter(a => claseEstado(a.estado) === "verde").length;
+            return n === 1 ? "1 disponible" : `${n} disponibles`;
+        }
+
         function renderizarCatalogo(animales) {
             listaAnimales = animales;
             const gallos = animales.filter(a => a.categoria === "gallo");
             const caballos = animales.filter(a => a.categoria === "caballo");
+
+            document.getElementById("total-gallos").textContent = textoDisponibles(gallos);
+            document.getElementById("total-caballos").textContent = textoDisponibles(caballos);
 
             document.getElementById("lista-gallos").innerHTML = gallos.length
                 ? gallos.map(crearTarjetaHTML).join("")
