@@ -507,38 +507,55 @@
         .detalle-info { padding-bottom: 130px; }
         .barra-wa { position: fixed; left: 0; right: 0; bottom: 0; z-index: 120; padding: 12px 16px calc(14px + env(safe-area-inset-bottom)); background: #0e0b09; border-top: 2px solid #d4af37; }
         .barra-wa .btn-whatsapp { max-width: 470px; margin: 0 auto; border-radius: 14px; }
+
+        /* ===== DISEÑO LIMPIO V2 ===== */
+        header { display: flex; align-items: center; gap: 14px; text-align: left; padding: 16px; max-width: 500px; margin: 0 auto; border-bottom: 1px solid rgba(212,175,55,.3); background: #0e0b09; box-shadow: none; }
+        .logo { flex: none; width: 54px; height: 54px; border-radius: 50%; border: 2px solid #d4af37; background: #1a1511; display: flex; align-items: center; justify-content: center; font-size: 28px; }
+        header h1 { font-size: 22px; line-height: 1.1; margin: 0; text-wrap: balance; }
+        header .subtitulo-principal { font-size: 13px; letter-spacing: 0; text-transform: none; color: #b5a78c; margin: 4px 0 0; }
+        header .subtitulo-principal::before, header .subtitulo-principal::after { content: none; }
+        .ayuda { text-align: center; font-size: 16px; color: #d9cdb6; padding: 12px 16px 0; }
+        .menu { gap: 10px; padding: 12px 14px; }
+        .menu button { padding: 12px 8px; font-size: 19px; border-radius: 16px; background: #1a1511 !important; border: 1px solid #3b3020; color: #b5a78c; opacity: 1; box-shadow: none; }
+        .menu button span { display: inline; font-size: 24px; margin-right: 6px; }
+        .menu button small { display: block; font-size: 14px; font-weight: 400; margin-top: 2px; }
+        .menu button.activo { color: #fff; border: 2px solid #f6d77a; }
+        .menu .m-gallos.activo { background: linear-gradient(160deg, #b52a2a, #5c0f0f) !important; }
+        .menu .m-caballos.activo { background: linear-gradient(160deg, #2472a8, #0d2c47) !important; }
+        .lista { padding-top: 6px; }
+        .tarjeta { border-radius: 20px; }
+        .tarjeta-foto-wrap { height: 250px; }
+        .tarjeta-info { padding: 0 16px 16px; margin-top: -10px; position: relative; z-index: 1; }
+        .tarjeta-info::after { content: none; }
+        .tarjeta-info h3 { font-size: 26px; margin-bottom: 2px; }
+        .tarjeta-info p { margin-bottom: 8px; }
+        .cinta { position: absolute; z-index: 2; top: 14px; left: 14px; padding: 7px 14px; font-size: 15px; font-weight: 700; color: #fff; border-radius: 20px; background: #128a3e; }
+        .cinta.azul { background: #1d6fa5; }
+        .cinta.rojo { background: #a92323; }
+        .acciones { display: flex; gap: 10px; margin-top: 12px; }
+        .btn-ver { flex: 1; padding: 16px 10px; text-align: center; font-size: 18px; font-weight: 700; color: #1a1308; background: linear-gradient(90deg, #c99a30, #f3d878, #c99a30); border-radius: 12px; }
+        .btn-wa { flex: none; width: 62px; display: flex; align-items: center; justify-content: center; font-size: 26px; text-decoration: none; background: #128a3e; border-radius: 12px; }
+        footer { padding-bottom: 30px; }
     </style>
 </head>
 <body>
 
     <header>
-        <div class="badge-criadero">Catálogo Oficial</div>
-        <h1>Criadero Puro Dolor</h1>
-        <div class="subtitulo-principal">Venta de Animales</div>
-        <p class="indicacion">Toque un animal para ver sus fotos y video</p>
+        <div class="logo">🐓</div>
+        <div>
+            <h1>Criadero Puro Dolor</h1>
+            <div class="subtitulo-principal">Venta de gallos y caballos</div>
+        </div>
     </header>
+    <p class="ayuda">Toque un animal para ver sus fotos y video</p>
 
     <nav class="menu">
-        <button type="button" class="m-gallos activo" onclick="verSeccion('gallos')"><span>🐓</span>Gallos</button>
-        <button type="button" class="m-caballos" onclick="verSeccion('caballos')"><span>🐎</span>Caballos</button>
+        <button type="button" class="m-gallos activo" onclick="verSeccion('gallos')"><span>🐓</span>Gallos<small id="total-gallos"></small></button>
+        <button type="button" class="m-caballos" onclick="verSeccion('caballos')"><span>🐎</span>Caballos<small id="total-caballos"></small></button>
     </nav>
 
     <!-- SECCIÓN GALLOS -->
     <section class="seccion visible" id="gallos">
-    <div class="banner-seccion">
-        <div class="banner-caja banner-gallos">
-            <div class="banner-icono">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f3d266" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 2L15 8L21 9L16.5 14L18 20L12 17L6 20L7.5 14L3 9L9 8L12 2Z"/>
-                </svg>
-            </div>
-            <h2>Gallos</h2>
-            <div class="banner-linea"></div>
-            <p>Ejemplares seleccionados de excelente línea y postura</p>
-            <div class="contador" id="total-gallos"></div>
-        </div>
-    </div>
-
     <div class="lista" id="lista-gallos">
         <div class="estado-carga">Cargando gallos...</div>
     </div>
@@ -548,21 +565,6 @@
 
     <!-- SECCIÓN CABALLOS -->
     <section class="seccion" id="caballos">
-    <div class="banner-seccion">
-        <div class="banner-caja banner-caballos">
-            <div class="banner-icono">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f3d266" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/>
-                    <path d="M8 15V9l4 3 4-3v6"/>
-                </svg>
-            </div>
-            <h2>Caballos</h2>
-            <div class="banner-linea"></div>
-            <p>Ejemplares nobles, fuertes y listos para trabajo o paseo</p>
-            <div class="contador" id="total-caballos"></div>
-        </div>
-    </div>
-
     <div class="lista" id="lista-caballos">
         <div class="estado-carga">Cargando caballos...</div>
     </div>
@@ -573,8 +575,6 @@
     <footer>
         Criadero Puro Dolor • Venta de Animales
     </footer>
-
-    <a class="flotante" id="flotante" target="_blank" rel="noopener">💬 WhatsApp</a>
 
     <!-- MODAL DETALLE -->
     <div id="modal" class="modal">
@@ -747,29 +747,30 @@
             return `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
         }
 
-        document.getElementById("flotante").href = enlaceWA("Hola, vi la página de Criadero Puro Dolor y quiero información.");
-
         function crearTarjetaHTML(animal) {
             const fotoPrincipal = urlFoto(animal.fotos[0] || "");
+            const clase = claseEstado(animal.estado);
             const subtitulo = animal.categoria === "caballo"
-                ? `${animal.edad} • ${animal.medida}`
-                : `Raza ${animal.raza} • ${animal.edad}`;
+                ? `${animal.edad} · ${animal.medida}`
+                : `${animal.raza} · ${animal.edad} · ${animal.medida}`;
+            const wa = clase === "rojo" ? "" : `<a class="btn-wa" aria-label="Preguntar por WhatsApp" href="${enlaceWA(`Hola, me interesa el ejemplar "${animal.nombre}" de Criadero Puro Dolor.`)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">💬</a>`;
 
             return `
                 <div class="tarjeta" onclick="abrirDetalle('${animal.id}')">
                     <div class="tarjeta-foto-wrap">
                         <img class="tarjeta-foto" src="${fotoPrincipal}" alt="${animal.nombre}" loading="lazy">
-                        ${claseEstado(animal.estado) === "rojo" ? '<div class="sello">VENDIDO</div>' : ""}
+                        <span class="cinta ${clase}">● ${animal.estado}</span>
+                        ${clase === "rojo" ? '<div class="sello">VENDIDO</div>' : ""}
                     </div>
                     <div class="tarjeta-info">
                         <h3>${animal.nombre}</h3>
                         <p>${subtitulo}</p>
-                        <div class="etiquetas">
-                            <span class="etiqueta ${claseEstado(animal.estado)}">${animal.estado}</span>
-                            ${animal.destacado ? `<span class="etiqueta">${animal.destacado}</span>` : ""}
+                        ${animal.destacado ? `<span class="etiqueta">${animal.destacado}</span>` : ""}
+                        <div class="acciones">
+                            <span class="btn-ver">📷 Ver fotos y video</span>
+                            ${wa}
                         </div>
                     </div>
-                    ${claseEstado(animal.estado) === "rojo" ? "" : `<a class="btn-tarjeta" href="${enlaceWA(`Hola, me interesa el ejemplar "${animal.nombre}" de Criadero Puro Dolor.`)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">💬 Preguntar por WhatsApp</a>`}
                 </div>
             `;
         }
