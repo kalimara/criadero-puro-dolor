@@ -536,22 +536,46 @@
         .btn-ver { flex: 1; padding: 16px 10px; text-align: center; font-size: 18px; font-weight: 700; color: #1a1308; background: linear-gradient(90deg, #c99a30, #f3d878, #c99a30); border-radius: 12px; }
         .btn-wa { flex: none; width: 62px; display: flex; align-items: center; justify-content: center; font-size: 26px; text-decoration: none; background: #128a3e; border-radius: 12px; }
         footer { padding-bottom: 30px; }
+
+        /* ===== PORTADA Y TARJETAS CON FOTO ===== */
+        header.hero { display: block; text-align: center; max-width: none; margin: 0; padding: 26px 16px 22px; border-bottom: 0;
+            background: radial-gradient(ellipse at 50% 100%, rgba(255,170,60,.28), transparent 60%), radial-gradient(ellipse at 50% 0, rgba(212,175,55,.22), transparent 65%), #0a0806; }
+        .corona { font-size: 30px; color: #d4af37; line-height: 1; }
+        header.hero h1 { font-family: 'Cinzel', Georgia, serif; font-size: clamp(34px, 11vw, 48px); font-weight: 800; line-height: 1.05; margin: 6px 0 12px;
+            background: linear-gradient(180deg, #fff6d0 10%, #e4bd55 55%, #a87c20); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-transform: uppercase; filter: drop-shadow(0 3px 6px rgba(0,0,0,.7)); }
+        header.hero .subtitulo-principal { font-size: 14px; letter-spacing: 5px; text-transform: uppercase; color: #e6c667; margin: 0; }
+        header.hero .subtitulo-principal::before, header.hero .subtitulo-principal::after { content: "—"; margin: 0 8px; opacity: .6; }
+        header.hero .ayuda { font: italic 18px Georgia, serif; color: #e8dcc2; padding: 12px 0 0; }
+        .menu { padding: 4px 14px 6px; gap: 12px; }
+        .menu button.t { position: relative; height: 255px; padding: 0; overflow: hidden; border: 2px solid #3b3020; border-radius: 20px; background: #0a0806 !important; opacity: .6; filter: saturate(.6); box-shadow: inset 0 0 0 3px #0a0806; color: #fff; }
+        .menu button.t.activo { opacity: 1; filter: none; border-color: #f6d77a; box-shadow: inset 0 0 0 3px #0a0806, 0 0 22px rgba(246,215,122,.5); }
+        .menu button.t img { position: absolute; display: block; }
+        .menu button.t img.fondo { inset: -10px; width: calc(100% + 20px); height: calc(100% + 20px); object-fit: cover; filter: blur(14px) brightness(.55); }
+        .menu button.t img.ent { left: 0; top: 0; width: 100%; aspect-ratio: 1; object-fit: cover; z-index: 1; }
+        .menu button.t::before { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(transparent 55%, rgba(10,8,6,.92)); }
+        .menu button.t .tx { position: absolute; z-index: 3; left: 0; right: 0; bottom: 12px; text-align: center; }
+        .menu button.t b { display: block; font: 700 23px 'Cinzel', Georgia, serif; letter-spacing: 2px; background: linear-gradient(#fff6d0, #e4bd55 60%, #a87c20); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .menu button.t small { display: block; width: max-content; margin: 6px auto 0; padding: 4px 12px; font: 700 14px 'Montserrat', Arial, sans-serif; color: #1a1308; background: #f6d77a; border-radius: 20px; }
     </style>
 </head>
 <body>
 
-    <header>
-        <div class="logo">🐓</div>
-        <div>
-            <h1>Criadero Puro Dolor</h1>
-            <div class="subtitulo-principal">Venta de gallos y caballos</div>
-        </div>
+    <header class="hero">
+        <div class="corona">♛</div>
+        <h1>Criadero<br>Puro Dolor</h1>
+        <div class="subtitulo-principal">Venta de animales</div>
+        <p class="ayuda">Toque un animal para ver sus fotos y video</p>
     </header>
-    <p class="ayuda">Toque un animal para ver sus fotos y video</p>
 
     <nav class="menu">
-        <button type="button" class="m-gallos activo" onclick="verSeccion('gallos')"><span>🐓</span>Gallos<small id="total-gallos"></small></button>
-        <button type="button" class="m-caballos" onclick="verSeccion('caballos')"><span>🐎</span>Caballos<small id="total-caballos"></small></button>
+        <button type="button" class="t m-gallos activo" onclick="verSeccion('gallos')">
+            <img class="fondo" src="img/gallo.jpg" alt=""><img class="ent" src="img/gallo.jpg" alt="Gallos">
+            <div class="tx"><b>GALLOS</b><small id="total-gallos"></small></div>
+        </button>
+        <button type="button" class="t m-caballos" onclick="verSeccion('caballos')">
+            <img class="fondo" src="img/caballo.jpg" alt=""><img class="ent" src="img/caballo.jpg" alt="Caballos">
+            <div class="tx"><b>CABALLOS</b><small id="total-caballos"></small></div>
+        </button>
     </nav>
 
     <!-- SECCIÓN GALLOS -->
