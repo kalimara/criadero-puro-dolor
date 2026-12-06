@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Criadero Puro Dolor - Venta de Animales</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -416,6 +417,40 @@
             background: #e4e4e4;
             margin-top: 10px;
         }
+
+        /* ===== DISEÑO PREMIUM ===== */
+        body { background: radial-gradient(circle at 50% 0%, #2a1d12 0%, #100d0b 45%, #0b0a09 100%) fixed; color: #f4ead5; font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif; }
+        header { padding: 42px 16px 34px; border-bottom: 1px solid #d4af37; background: radial-gradient(ellipse at top, rgba(212,175,55,.25), transparent 65%), #0e0b09; }
+        header h1, .banner-caja h2, .tarjeta-info h3, .detalle-info h2 { font-family: 'Cinzel', Georgia, serif; }
+        header h1 { font-size: clamp(28px, 8.5vw, 40px); line-height: 1.15; text-wrap: balance; margin: 8px 0 10px; background: linear-gradient(180deg, #fff6d0 10%, #e4bd55 55%, #a87c20); -webkit-background-clip: text; background-clip: text; }
+        header .subtitulo-principal { letter-spacing: 4px; font-size: 13px; }
+        header .subtitulo-principal::before, header .subtitulo-principal::after { content: "—"; margin: 0 8px; opacity: .6; }
+        .banner-seccion { margin-top: 28px; margin-bottom: 12px; }
+        .banner-caja { border-radius: 22px; padding: 26px 18px; box-shadow: 0 12px 30px rgba(0,0,0,.55), inset 0 0 0 4px rgba(0,0,0,.18), inset 0 0 0 5px rgba(243,210,102,.35); }
+        .banner-caja h2 { font-size: 30px; letter-spacing: 5px; }
+        .tarjeta { background: linear-gradient(180deg, #1f1915, #15110e); border: 1px solid rgba(212,175,55,.4); border-radius: 22px; margin-bottom: 22px; box-shadow: 0 14px 30px rgba(0,0,0,.6); animation: aparecer .5s ease both; }
+        .tarjeta-foto-wrap { height: 270px; }
+        .tarjeta-foto-wrap::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, #1f1915); }
+        .tarjeta-info { padding: 8px 18px 18px; }
+        .tarjeta-info h3 { font-size: 23px; color: #f6d77a; }
+        .tarjeta-info p { color: #cfc3ad; }
+        .tarjeta-info::after { content: "Ver detalles →"; display: block; margin-top: 12px; padding: 12px; text-align: center; font-weight: 700; font-size: 14px; color: #1a1308; background: linear-gradient(90deg, #b88a28, #f3d878, #b88a28); border-radius: 12px; }
+        .etiqueta, .etiqueta.verde, .etiqueta.azul, .etiqueta.rojo { border: 1px solid; background: rgba(255,255,255,.05); }
+        .etiqueta { color: #eadfc6; }
+        .etiqueta.verde { color: #7ee2a0; }
+        .etiqueta.azul { color: #8ecbff; }
+        .etiqueta.rojo { color: #ff9a90; }
+        .separador, .estado-carga { color: #d4af37; }
+        footer { background: #080706; color: #b9a57a; border-top: 1px solid rgba(212,175,55,.4); margin-top: 24px; padding: 30px 15px; }
+        .detalle-info { background: #17120f; border-top: 1px solid #d4af37; }
+        .detalle-info h2 { color: #f6d77a; font-size: 26px; }
+        .detalle-dato { border-bottom-color: rgba(212,175,55,.2); }
+        .detalle-dato span:first-child { color: #b5a78c; }
+        .detalle-dato span:last-child { color: #fff4da; }
+        .detalle-descripcion { color: #d9cdb6; }
+        .btn-whatsapp { border-radius: 40px; background: linear-gradient(135deg, #2ee06f, #14a64b); }
+        @keyframes aparecer { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+        @media (prefers-reduced-motion: reduce) { .tarjeta { animation: none; } }
     </style>
 </head>
 <body>
