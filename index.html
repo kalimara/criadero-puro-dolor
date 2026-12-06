@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criadero Puro Dolor - Venta de Animales</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+            background-color: #f2f2f2;
+            color: #222;
+            line-height: 1.45;
+        }
+
+        /* ENCABEZADO PRINCIPAL */
+        header {
+            background: linear-gradient(145deg, #111111 0%, #261a14 55%, #181818 100%);
+            color: white;
+            text-align: center;
+            padding: 28px 16px 24px;
+            border-bottom: 3px solid #d4af37;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+        }
+
+        .badge-criadero {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.16);
+            color: #f3d266;
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        header h1 {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            background: linear-gradient(to right, #ffffff, #f7e39c, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+        }
+
+        header .subtitulo-principal {
+            font-size: 15px;
+            font-weight: 600;
+            color: #e6c667;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        header p.indicacion {
+            font-size: 13px;
+            color: #cccccc;
+        }
+
+        /* BANNERS DE SECCIÓN */
+        .banner-seccion {
+            max-width: 500px;
+            margin: 18px auto 6px;
+            padding: 0 14px;
+        }
+
+        .banner-caja {
+            border-radius: 16px;
+            padding: 18px 16px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.16);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+        }
+
+        .banner-gallos {
+            background: linear-gradient(135deg, #6e1414 0%, #a92323 50%, #4d0d0d 100%);
+        }
+
+        .banner-caballos {
+            background: linear-gradient(135deg, #133b5c 0%, #1e5f8a 50%, #0d2840 100%);
+        }
+
+        .banner-icono {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(243, 210, 102, 0.6);
+            margin-bottom: 8px;
+        }
+
+        .banner-caja h2 {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .banner-linea {
+            width: 50px;
+            height: 2px;
+            background: #f3d266;
+            margin: 6px auto 8px;
+            border-radius: 2px;
+        }
+
+        .banner-caja p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.88);
+        }
+
+        /* LISTA DE TARJETAS */
+        .lista {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 10px 14px 12px;
+        }
+
+        .tarjeta {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.15s;
+            border: 1px solid #e6e6e6;
+        }
+
+        .tarjeta:active {
+            transform: scale(0.98);
+        }
+
+        .tarjeta-foto-wrap {
+            width: 100%;
+            height: 210px;
+            background: #222;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tarjeta-foto {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .tarjeta-info {
+            padding: 14px 16px 16px;
+        }
+
+        .tarjeta-info h3 {
+            font-size: 20px;
+            margin-bottom: 5px;
+            color: #1a1a1a;
+        }
+
+        .tarjeta-info p {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 4px;
+        }
+
+        .etiquetas {
+            margin-top: 10px;
+        }
+
+        .etiqueta {
+            display: inline-block;
+            background: #f0f0f0;
+            padding: 5px 11px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-right: 6px;
+            margin-bottom: 4px;
+            color: #333;
+        }
+
+        .etiqueta.verde {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .etiqueta.azul {
+            background: #d6eaf8;
+            color: #1a5276;
+        }
+
+        .etiqueta.rojo {
+            background: #fadbd8;
+            color: #78281f;
+        }
+
+        .separador {
+            max-width: 500px;
+            margin: 6px auto;
+            text-align: center;
+            padding: 12px 15px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .estado-carga {
+            text-align: center;
+            padding: 20px;
+            font-size: 15px;
+            color: #666;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #111;
+            z-index: 100;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .modal.abierto {
+            display: block;
+        }
+
+        .btn-regresar {
+            position: fixed;
+            top: 12px;
+            left: 12px;
+            z-index: 120;
+            background: rgba(0,0,0,0.78);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 10px;
+            padding: 10px 16px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .galeria {
+            position: relative;
+            width: 100%;
+            height: 310px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .galeria-pista {
+            display: flex;
+            height: 100%;
+            transition: transform 0.3s ease;
+        }
+
+        .galeria-foto {
+            min-width: 100%;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        .galeria-puntos {
+            position: absolute;
+            bottom: 14px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .punto {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.45);
+            border: 2px solid rgba(255,255,255,0.85);
+        }
+
+        .punto.activo {
+            background: white;
+            transform: scale(1.2);
+        }
+
+        .galeria-flecha {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 42px;
+            height: 42px;
+            background: rgba(0,0,0,0.55);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            cursor: pointer;
+        }
+
+        .flecha-izq { left: 10px; }
+        .flecha-der { right: 10px; }
+
+        /* VIDEO */
+        .video-despues-fotos {
+            background: #000;
+            padding: 0 0 12px;
+        }
+
+        .video-despues-fotos h3 {
+            color: #f3d266;
+            font-size: 15px;
+            padding: 10px 16px 6px;
+            margin: 0;
+        }
+
+        .video-despues-fotos video {
+            width: 100%;
+            display: block;
+            background: #000;
+            max-height: 250px;
+        }
+
+        .detalle-info {
+            background: white;
+            border-radius: 20px 20px 0 0;
+            margin-top: -10px;
+            position: relative;
+            padding: 22px 18px 40px;
+            min-height: 280px;
+        }
+
+        .detalle-info h2 {
+            font-size: 23px;
+            margin-bottom: 12px;
+            color: #111;
+        }
+
+        .detalle-dato {
+            display: flex;
+            justify-content: space-between;
+            padding: 11px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 15px;
+        }
+
+        .detalle-dato span:first-child {
+            color: #666;
+        }
+
+        .detalle-dato span:last-child {
+            font-weight: bold;
+            color: #111;
+        }
+
+        .detalle-descripcion {
+            margin-top: 16px;
+            font-size: 15px;
+            color: #444;
+            line-height: 1.5;
+        }
+
+        .btn-whatsapp {
+            display: block;
+            width: 100%;
+            margin-top: 22px;
+            padding: 15px;
+            background: #25D366;
+            color: white;
+            text-align: center;
+            font-size: 17px;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.35);
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px 15px;
+            font-size: 14px;
+            color: #666;
+            background: #e4e4e4;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="badge-criadero">Catálogo Oficial</div>
+        <h1>Criadero Puro Dolor</h1>
+        <div class="subtitulo-principal">Venta de Animales</div>
+        <p class="indicacion">Toca cualquier ejemplar para ver fotos, video y detalles</p>
+    </header>
+
+    <!-- SECCIÓN GALLOS -->
+    <div class="banner-seccion">
+        <div class="banner-caja banner-gallos">
+            <div class="banner-icono">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f3d266" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L15 8L21 9L16.5 14L18 20L12 17L6 20L7.5 14L3 9L9 8L12 2Z"/>
+                </svg>
+            </div>
+            <h2>Gallos</h2>
+            <div class="banner-linea"></div>
+            <p>Ejemplares seleccionados de excelente línea y postura</p>
+        </div>
+    </div>
+
+    <div class="lista" id="lista-gallos">
+        <div class="estado-carga">Cargando gallos...</div>
+    </div>
+
+    <div class="separador">↓ Sigue bajando para ver los caballos ↓</div>
+
+    <!-- SECCIÓN CABALLOS -->
+    <div class="banner-seccion">
+        <div class="banner-caja banner-caballos">
+            <div class="banner-icono">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f3d266" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/>
+                    <path d="M8 15V9l4 3 4-3v6"/>
+                </svg>
+            </div>
+            <h2>Caballos</h2>
+            <div class="banner-linea"></div>
+            <p>Ejemplares nobles, fuertes y listos para trabajo o paseo</p>
+        </div>
+    </div>
+
+    <div class="lista" id="lista-caballos">
+        <div class="estado-carga">Cargando caballos...</div>
+    </div>
+
+    <footer>
+        Criadero Puro Dolor • Venta de Animales
+    </footer>
+
+    <!-- MODAL DETALLE -->
+    <div id="modal" class="modal">
+        <button class="btn-regresar" onclick="cerrarDetalle()">← Regresar</button>
+
+        <div class="galeria" id="galeria">
+            <div class="galeria-pista" id="pista"></div>
+            <button class="galeria-flecha flecha-izq" onclick="moverFoto(-1)">‹</button>
+            <button class="galeria-flecha flecha-der" onclick="moverFoto(1)">›</button>
+            <div class="galeria-puntos" id="puntos"></div>
+        </div>
+
+        <div class="video-despues-fotos" id="video-caja">
+            <h3>Video del ejemplar</h3>
+            <video id="video-player" controls playsinline preload="metadata"></video>
+            <iframe id="video-marco" allow="autoplay; encrypted-media; fullscreen" allowfullscreen style="display:none;width:100%;height:250px;border:0"></iframe>
+        </div>
+
+        <div class="detalle-info" id="detalle-info"></div>
+    </div>
+
+    <script>
+        // ============================================================
+        // CONFIGURACIÓN (Cambia tu número de WhatsApp y tu hoja CSV)
+        // ============================================================
+        const TELEFONO_WHATSAPP = "593999999999";
+
+        // Pega aquí el enlace CSV publicado de tu Google Sheets:
+        // Archivo -> Compartir -> Publicar en la web -> Valores separados por comas (.csv)
+        const GOOGLE_SHEETS_CSV_URL = "";
+
+        // Datos de respaldo por si aún no conectas Google Sheets
+        const ANIMALES_RESPALDO = [
+            {
+                id: "gallo1",
+                categoria: "gallo",
+                nombre: "Gallo Rojo Fuerte",
+                raza: "Combatiente",
+                edad: "2 años",
+                medida: "2.8 kg",
+                etiquetaMedida: "Peso",
+                estado: "Disponible",
+                destacado: "Buena genética",
+                descripcion: "Gallo de buena genética, muy activo y con excelente postura. Ideal para quien busca calidad.",
+                fotos: [
+                    "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=800&h=600&fit=crop",
+                    "https://images.unsplash.com/photo-1612170153139-6f881ff067e0?w=800&h=600&fit=crop"
+                ],
+                video: "https://www.w3schools.com/html/mov_bbb.mp4"
+            },
+            {
+                id: "gallo2",
+                categoria: "gallo",
+                nombre: "Gallo Negro Asil",
+                raza: "Asil",
+                edad: "1 año 8 meses",
+                medida: "2.5 kg",
+                etiquetaMedida: "Peso",
+                estado: "En crianza",
+                destacado: "Buena línea",
+                descripcion: "Gallo joven con muy buena estructura. Está en proceso de desarrollo y muestra gran potencial.",
+                fotos: [
+                    "https://images.unsplash.com/photo-1563281577-a7be47e20db9?w=800&h=600&fit=crop",
+                    "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=800&h=600&fit=crop"
+                ],
+                video: "https://www.w3schools.com/html/mov_bbb.mp4"
+            },
+            {
+                id: "gallo3",
+                categoria: "gallo",
+                nombre: "Gallo Colorado",
+                raza: "Criollo",
+                edad: "2 años 3 meses",
+                medida: "2.9 kg",
+                etiquetaMedida: "Peso",
+                estado: "Disponible",
+                destacado: "Muy activo",
+                descripcion: "Gallo colorado de carácter fuerte y buena resistencia. Muy recomendado.",
+                fotos: [
+                    "https://images.unsplash.com/photo-1612170153139-6f881ff067e0?w=800&h=600&fit=crop",
+                    "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=800&h=600&fit=crop"
+                ],
+                video: "https://www.w3schools.com/html/mov_bbb.mp4"
+            },
+            {
+                id: "caballo1",
+                categoria: "caballo",
+                nombre: "Caballo Criollo Bayo",
+                raza: "Criollo",
+                edad: "5 años",
+                medida: "1.48 m",
+                etiquetaMedida: "Altura",
+                estado: "Disponible",
+                destacado: "Buen temperamento",
+                descripcion: "Caballo de buen temperamento, ideal para trabajo y paseo. Muy dócil y fuerte.",
+                fotos: [
+                    "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?w=800&h=600&fit=crop",
+                    "https://images.unsplash.com/photo-1534773728080-4d2590f2e5b4?w=800&h=600&fit=crop"
+                ],
+                video: "https://www.w3schools.com/html/mov_bbb.mp4"
+            },
+            {
+                id: "caballo2",
+                categoria: "caballo",
+                nombre: "Yegua Cuarto de Milla",
+                raza: "Cuarto de Milla",
+                edad: "7 años",
+                medida: "1.52 m",
+                etiquetaMedida: "Altura",
+                estado: "En entrenamiento",
+                destacado: "Rápida y ágil",
+                descripcion: "Yegua atlética, rápida y con buena conformación. Actualmente en entrenamiento.",
+                fotos: [
+                    "https://images.unsplash.com/photo-1534773728080-4d2590f2e5b4?w=800&h=600&fit=crop",
+                    "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?w=800&h=600&fit=crop"
+                ],
+                video: "https://www.w3schools.com/html/mov_bbb.mp4"
+            },
+            {
+                id: "caballo3",
+                categoria: "caballo",
+                nombre: "Caballo Alazán",
+                raza: "Mestizo",
+                edad: "4 años",
+                medida: "1.45 m",
+                etiquetaMedida: "Altura",
+                estado: "Disponible",
+                destacado: "Fuerte",
+                descripcion: "Caballo joven, fuerte y con mucha energía. Perfecto para quien busca un animal en desarrollo.",
+                fotos: [
+                    "https://images.unsplash.com/photo-1599058945522-28d584b6f14f?w=800&h=600&fit=crop",
+                    "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?w=800&h=600&fit=crop"
+                ],
+                video: "https://www.w3schools.com/html/mov_bbb.mp4"
+            }
+        ];
+
+        let listaAnimales = [];
+        let fotoActual = 0;
+        let totalFotos = 0;
+
+        function idDrive(url) {
+            if (!url.includes("drive.google.com")) return "";
+            const m = url.match(/\/d\/([\w-]+)/) || url.match(/[?&]id=([\w-]+)/);
+            return m ? m[1] : "";
+        }
+
+        // Convierte un enlace de "Compartir" de Drive en una imagen visible
+        function urlFoto(url) {
+            const id = idDrive(url);
+            return id ? `https://drive.google.com/thumbnail?id=${id}&sz=w1200` : url;
+        }
+
+        // Enlace para mostrar videos de YouTube o Drive dentro de un marco
+        function urlVideoMarco(url) {
+            const yt = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/);
+            if (yt) return `https://www.youtube.com/embed/${yt[1]}`;
+            const id = idDrive(url);
+            return id ? `https://drive.google.com/file/d/${id}/preview` : "";
+        }
+
+        function claseEstado(estado) {
+            const e = (estado || "").toLowerCase();
+            if (e.includes("disponible")) return "verde";
+            if (e.includes("vendido")) return "rojo";
+            return "azul";
+        }
+
+        function crearTarjetaHTML(animal) {
+            const fotoPrincipal = urlFoto(animal.fotos[0] || "");
+            const subtitulo = animal.categoria === "caballo"
+                ? `${animal.edad} • ${animal.medida}`
+                : `Raza ${animal.raza} • ${animal.edad}`;
+
+            return `
+                <div class="tarjeta" onclick="abrirDetalle('${animal.id}')">
+                    <div class="tarjeta-foto-wrap">
+                        <img class="tarjeta-foto" src="${fotoPrincipal}" alt="${animal.nombre}" loading="lazy">
+                    </div>
+                    <div class="tarjeta-info">
+                        <h3>${animal.nombre}</h3>
+                        <p>${subtitulo}</p>
+                        <div class="etiquetas">
+                            <span class="etiqueta ${claseEstado(animal.estado)}">${animal.estado}</span>
+                            ${animal.destacado ? `<span class="etiqueta">${animal.destacado}</span>` : ""}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderizarCatalogo(animales) {
+            listaAnimales = animales;
+            const gallos = animales.filter(a => a.categoria === "gallo");
+            const caballos = animales.filter(a => a.categoria === "caballo");
+
+            document.getElementById("lista-gallos").innerHTML = gallos.length
+                ? gallos.map(crearTarjetaHTML).join("")
+                : '<div class="estado-carga">No hay gallos registrados por el momento.</div>';
+
+            document.getElementById("lista-caballos").innerHTML = caballos.length
+                ? caballos.map(crearTarjetaHTML).join("")
+                : '<div class="estado-carga">No hay caballos registrados por el momento.</div>';
+        }
+
+        function parsearCSV(texto) {
+            const filas = [];
+            let fila = [];
+            let celda = "";
+            let enComillas = false;
+
+            for (let i = 0; i < texto.length; i++) {
+                const c = texto[i];
+                const sig = texto[i + 1];
+                if (c === '"' && enComillas && sig === '"') {
+                    celda += '"';
+                    i++;
+                } else if (c === '"') {
+                    enComillas = !enComillas;
+                } else if (c === ',' && !enComillas) {
+                    fila.push(celda.trim());
+                    celda = "";
+                } else if ((c === '\n' || c === '\r') && !enComillas) {
+                    if (celda.length > 0 || fila.length > 0) {
+                        fila.push(celda.trim());
+                        filas.push(fila);
+                        fila = [];
+                        celda = "";
+                    }
+                } else {
+                    celda += c;
+                }
+            }
+            if (celda.length > 0 || fila.length > 0) {
+                fila.push(celda.trim());
+                filas.push(fila);
+            }
+            return filas;
+        }
+
+        async function cargarDatos() {
+            if (!GOOGLE_SHEETS_CSV_URL) {
+                renderizarCatalogo(ANIMALES_RESPALDO);
+                return;
+            }
+            try {
+                const resp = await fetch(GOOGLE_SHEETS_CSV_URL);
+                const csv = await resp.text();
+                const filas = parsearCSV(csv);
+                if (filas.length < 2) throw new Error("Sin filas");
+
+                const cabeceras = filas[0].map(h => h.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim());
+                const idx = (nombre) => cabeceras.indexOf(nombre);
+
+                const animales = filas.slice(1).map((r, i) => {
+                    const catRaw = (r[idx("categoria")] || "gallo").toLowerCase();
+                    const categoria = catRaw.includes("caballo") ? "caballo" : "gallo";
+                    const fotosRaw = r[idx("fotos")] || "";
+                    const fotos = fotosRaw.split("|").map(u => u.trim()).filter(Boolean);
+
+                    return {
+                        id: "animal_" + i,
+                        categoria,
+                        nombre: r[idx("nombre")] || "Ejemplar",
+                        raza: r[idx("raza")] || "-",
+                        edad: r[idx("edad")] || "-",
+                        medida: r[idx("medida")] || "-",
+                        etiquetaMedida: categoria === "caballo" ? "Altura" : "Peso",
+                        estado: r[idx("estado")] || "Disponible",
+                        destacado: r[idx("destacado")] || "",
+                        descripcion: r[idx("descripcion")] || "",
+                        fotos,
+                        video: r[idx("video")] || ""
+                    };
+                }).filter(a => a.nombre);
+
+                renderizarCatalogo(animales.length ? animales : ANIMALES_RESPALDO);
+            } catch (err) {
+                renderizarCatalogo(ANIMALES_RESPALDO);
+            }
+        }
+
+        function abrirDetalle(id) {
+            const animal = listaAnimales.find(a => a.id === id);
+            if (!animal) return;
+
+            fotoActual = 0;
+            const fotos = animal.fotos.length ? animal.fotos : [""];
+            totalFotos = fotos.length;
+
+            const pista = document.getElementById("pista");
+            pista.innerHTML = "";
+            fotos.forEach(url => {
+                const img = document.createElement("img");
+                img.src = urlFoto(url);
+                img.className = "galeria-foto";
+                img.alt = animal.nombre;
+                pista.appendChild(img);
+            });
+
+            const puntos = document.getElementById("puntos");
+            puntos.innerHTML = "";
+            for (let i = 0; i < totalFotos; i++) {
+                const p = document.createElement("div");
+                p.className = "punto" + (i === 0 ? " activo" : "");
+                puntos.appendChild(p);
+            }
+
+            const videoCaja = document.getElementById("video-caja");
+            const videoPlayer = document.getElementById("video-player");
+            const marco = document.getElementById("video-marco");
+            const enlaceMarco = urlVideoMarco(animal.video || "");
+            videoCaja.style.display = animal.video ? "block" : "none";
+            videoPlayer.style.display = enlaceMarco ? "none" : "block";
+            marco.style.display = enlaceMarco ? "block" : "none";
+            videoPlayer.removeAttribute("src");
+            marco.removeAttribute("src");
+            if (enlaceMarco) {
+                marco.src = enlaceMarco;
+            } else if (animal.video) {
+                videoPlayer.src = animal.video;
+            }
+            videoPlayer.load();
+
+            const datos = [
+                ["Raza", animal.raza],
+                ["Edad", animal.edad],
+                [animal.etiquetaMedida, animal.medida],
+                ["Estado", animal.estado]
+            ];
+
+            let html = `<h2>${animal.nombre}</h2>`;
+            datos.forEach(d => {
+                html += `<div class="detalle-dato"><span>${d[0]}</span><span>${d[1]}</span></div>`;
+            });
+            html += `<div class="detalle-descripcion">${animal.descripcion}</div>`;
+
+            const mensajeWA = encodeURIComponent(`Hola, me interesa el ejemplar "${animal.nombre}" de Criadero Puro Dolor.`);
+            html += `<a href="https://wa.me/${TELEFONO_WHATSAPP}?text=${mensajeWA}" target="_blank" rel="noopener" class="btn-whatsapp">Contactar por WhatsApp</a>`;
+
+            document.getElementById("detalle-info").innerHTML = html;
+            const modal = document.getElementById("modal");
+            modal.classList.add("abierto");
+            modal.scrollTop = 0;
+            document.body.style.overflow = "hidden";
+            actualizarGaleria();
+        }
+
+        function cerrarDetalle() {
+            const video = document.getElementById("video-player");
+            if (video) {
+                video.pause();
+                video.currentTime = 0;
+            }
+            document.getElementById("video-marco").removeAttribute("src");
+            document.getElementById("modal").classList.remove("abierto");
+            document.body.style.overflow = "";
+        }
+
+        function moverFoto(dir) {
+            fotoActual += dir;
+            if (fotoActual < 0) fotoActual = totalFotos - 1;
+            if (fotoActual >= totalFotos) fotoActual = 0;
+            actualizarGaleria();
+        }
+
+        function actualizarGaleria() {
+            document.getElementById("pista").style.transform = `translateX(-${fotoActual * 100}%)`;
+            document.querySelectorAll(".punto").forEach((p, i) => {
+                p.classList.toggle("activo", i === fotoActual);
+            });
+        }
+
+        document.addEventListener("keydown", function(e) {
+            if (e.key === "Escape") cerrarDetalle();
+        });
+
+        let inicioX = 0;
+        let moviendo = false;
+        const galeria = document.getElementById("galeria");
+
+        galeria.addEventListener("touchstart", function(e) {
+            inicioX = e.touches[0].clientX;
+            moviendo = true;
+        }, { passive: true });
+
+        galeria.addEventListener("touchend", function(e) {
+            if (!moviendo) return;
+            moviendo = false;
+            const diferencia = inicioX - e.changedTouches[0].clientX;
+            if (Math.abs(diferencia) > 50) {
+                if (diferencia > 0) moverFoto(1);
+                else moverFoto(-1);
+            }
+        }, { passive: true });
+
+        let mouseInicio = 0;
+        galeria.addEventListener("mousedown", function(e) {
+            mouseInicio = e.clientX;
+            moviendo = true;
+        });
+
+        galeria.addEventListener("mouseup", function(e) {
+            if (!moviendo) return;
+            moviendo = false;
+            const diferencia = mouseInicio - e.clientX;
+            if (Math.abs(diferencia) > 50) {
+                if (diferencia > 0) moverFoto(1);
+                else moverFoto(-1);
+            }
+        });
+
+        cargarDatos();
+    </script>
+
+</body>
+</html>
