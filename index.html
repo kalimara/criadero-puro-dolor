@@ -502,6 +502,11 @@
         .banner-caballos::after { content: "🐎"; }
         .contador { display: inline-block; margin-top: 12px; padding: 7px 18px; font-size: 16px; font-weight: 700; color: #1a1308; background: #f6d77a; border-radius: 30px; }
         .cambiar { display: block; width: calc(100% - 28px); max-width: 472px; margin: 6px auto; padding: 17px; font: 700 19px 'Montserrat', sans-serif; color: #f6d77a; background: transparent; border: 2px solid #d4af37; border-radius: 14px; cursor: pointer; }
+
+        /* WHATSAPP FIJO EN DETALLES */
+        .detalle-info { padding-bottom: 130px; }
+        .barra-wa { position: fixed; left: 0; right: 0; bottom: 0; z-index: 120; padding: 12px 16px calc(14px + env(safe-area-inset-bottom)); background: #0e0b09; border-top: 2px solid #d4af37; }
+        .barra-wa .btn-whatsapp { max-width: 470px; margin: 0 auto; border-radius: 14px; }
     </style>
 </head>
 <body>
@@ -934,7 +939,8 @@
             html += `<div class="detalle-descripcion">${animal.descripcion}</div>`;
 
             const mensajeWA = encodeURIComponent(`Hola, me interesa el ejemplar "${animal.nombre}" de Criadero Puro Dolor.`);
-            html += `<a href="https://wa.me/${TELEFONO_WHATSAPP}?text=${mensajeWA}" target="_blank" rel="noopener" class="btn-whatsapp">Contactar por WhatsApp</a>`;
+            html += `<a href="https://wa.me/${TELEFONO_WHATSAPP}?text=${mensajeWA}" target="_blank" rel="noopener" class="btn-whatsapp">💬 Contactar por WhatsApp</a>`;
+            html = html.replace(/<a href="https:\/\/wa\.me[^]*<\/a>$/, '<div class="barra-wa">$&</div>');
 
             document.getElementById("detalle-info").innerHTML = html;
             const modal = document.getElementById("modal");
